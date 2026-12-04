@@ -16,10 +16,10 @@ def main():
     month='january february march april may june july august september october november december'.split()[today.month-1]
     pdf=out/f'current-affairs-{today.day}-{month}-{today.year}.pdf'
     if not PdfReader(pdf).pages: raise RuntimeError('Empty PDF')
-    msg=EmailMessage();msg['Subject']=f'Daily Current Affairs - {today.day} {month.title()} {today.year}'
+    msg=EmailMessage();msg['Subject']=f'preeyuu ka current affairs for {today.day} {month.title()} {today.year}'
     msg['From']=os.environ.get('GMAIL_USER','');msg['To']=os.environ.get('RECIPIENT_EMAIL','');msg['Message-ID']=make_msgid()
     url=f'https://affairscloud.com/current-affairs-{today.day}-{month}-{today.year}/'
-    msg.set_content(f'Attached is the formatted full-text current affairs PDF for {today.isoformat()}.\n\nSource: {url}')
+    msg.set_content(f'hi meri jaan, this your aduus daily newsletter.\n\nlove you bohot jyadaa\n\nSource: {url}')
     msg.add_attachment(pdf.read_bytes(),maintype='application',subtype='pdf',filename=pdf.name)
     if args.dry_run:
         print(f'Dry run: PDF and email prepared; not sent. {len(PdfReader(pdf).pages)} pages.');return
