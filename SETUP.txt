@@ -1,0 +1,25 @@
+CLOUD DAILY PDF EMAIL (NO CODEX OR AI CALLS)
+
+1. Upload this folder's CONTENTS to a GitHub repository,
+   including .github/workflows/daily.yml, to its default branch.
+2. In repository Settings > Secrets and variables > Actions, create:
+   RECIPIENT_EMAIL: the destination email address
+   GMAIL_USER: your sending Gmail address
+   GMAIL_APP_PASSWORD: a Google app password for that account
+   Do not use your regular password or paste secrets into chat/code.
+   Google requires 2-Step Verification for app passwords. Some accounts
+   do not support them: https://support.google.com/accounts/answer/185833
+3. Actions > Daily current affairs email > Run workflow. Leave send_email
+   unchecked to test generation. Check it for a test delivery.
+4. The workflow automatically runs daily at 03:30 UTC / 09:00 IST.
+   Recipient is read from RECIPIENT_EMAIL.
+
+GitHub may delay scheduled starts. If today's article is unavailable, the run
+fails rather than sending old content. Review failed runs in Actions.
+Manual send runs and reruns can send duplicates; check Gmail Sent first.
+No automatic retries are made after an ambiguous email-send failure.
+PDFs are temporary runner files; they are not committed or uploaded as artifacts.
+Email addresses and passwords are stored only in repository secrets.
+Public repository schedules may be disabled after 60 days of inactivity.
+Cloud running costs depend on your GitHub Actions allowance. No AI usage occurs.
+Delivery requires all three repository secrets to be configured.
