@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate today's PDF and send via Gmail SMTP; no AI calls."""
 import os, sys, ssl, smtplib, subprocess, argparse
+from datetime import datetime, timedelta
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -10,7 +11,7 @@ from pypdf import PdfReader
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--dry-run',action='store_true');args=ap.parse_args()
-    today=datetime.now(ZoneInfo('Asia/Kolkata')).date()
+    today=datetime.now(ZoneInfo('Asia/Kolkata')).date() - timedelta(days=1)
     base=Path(__file__).resolve().parent;out=base/'daily-pdfs'
     subprocess.run([sys.executable,str(base/'daily_current_affairs.py'),'--date',today.isoformat(),'--output-dir',str(out)],check=True)
     month='january february march april may june july august september october november december'.split()[today.month-1]
