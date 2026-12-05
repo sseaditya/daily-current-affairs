@@ -1,0 +1,40 @@
+name: Daily current affairs email
+on:
+  schedule:
+    - cron: '30,50 3 * * *' # 09:00 and 09:20 IST
+    - cron: '10,30 4 * * *' # 09:40 and 10:00 IST
+    - cron: '30 6 * * *' # 12:00 IST final backup
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: 'Send email (leave off to test PDF generation only)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: daily-current-affairs
+  cancel-in-progress: false
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+      - name: Generate and email
+        env:
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          SEND: ${{ github.event_name == 'schedule' || inputs.send_email }}
+        run: |
+          if [ "$SEND" = "true" ]; then
+            python send_daily.py
+          else
+            python send_daily.py --dry-run
+          fi
